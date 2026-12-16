@@ -1,0 +1,145 @@
+active_profile: default
+profiles:
+  default:
+    description: Balanced settings for general use
+    recording:
+      output_dir: ./recordings
+      segment_minutes: 30
+      video:
+        fps: 10
+        crf: 28
+        preset: ultrafast
+        max_width: 1280
+      audio:
+        codec: aac
+        bitrate: 128k
+        sample_rate: 44100
+      quality_presets:
+        low:
+          fps: 5
+          crf: 32
+          max_width: 854
+        medium:
+          fps: 10
+          crf: 28
+          max_width: 1280
+        high:
+          fps: 15
+          crf: 23
+          max_width: 1920
+      disk_warning_gb: 5.0
+      disk_critical_gb: 2.0
+  school_day:
+    recording:
+      video:
+        fps: 4
+        crf: 31
+        max_width: 800
+      segment_minutes: 50
+  high_quality:
+    description: Best quality for presentations with detailed visuals
+    recording:
+      output_dir: ./recordings
+      segment_minutes: 20
+      video:
+        fps: 15
+        crf: 23
+        preset: fast
+        max_width: 1920
+      audio:
+        codec: aac
+        bitrate: 192k
+        sample_rate: 48000
+      quality_presets:
+        low:
+          fps: 10
+          crf: 28
+          max_width: 1280
+        medium:
+          fps: 15
+          crf: 23
+          max_width: 1920
+        high:
+          fps: 20
+          crf: 20
+          max_width: 1920
+      disk_warning_gb: 10.0
+      disk_critical_gb: 5.0
+  low_resource:
+    description: Minimal resource usage for older computers
+    recording:
+      output_dir: ./recordings
+      segment_minutes: 45
+      video:
+        fps: 3
+        crf: 35
+        preset: ultrafast
+        max_width: 640
+      audio:
+        codec: aac
+        bitrate: 64k
+        sample_rate: 22050
+      quality_presets:
+        low:
+          fps: 2
+          crf: 38
+          max_width: 480
+        medium:
+          fps: 3
+          crf: 35
+          max_width: 640
+        high:
+          fps: 5
+          crf: 30
+          max_width: 854
+      disk_warning_gb: 3.0
+      disk_critical_gb: 1.5
+transcription:
+  model: base
+  device: auto
+  compute_type: int8
+  language: auto
+  chunk_duration: 300
+summarization:
+  llm_provider: ollama
+  ollama:
+    host: http://localhost:11434
+    model: llama3.2
+    temperature: 0.3
+    max_tokens: 4096
+  frame_interval: 30
+  scene_change_threshold: 0.3
+  max_frame_width: 720
+  frame_quality: 85
+  embed_images_in_html: false
+  copy_screenshots: true
+  report_template: default
+  keep_temp_files: false
+  max_transcript_chars: 50000
+gui:
+  theme: system
+  minimize_to_tray: true
+  auto_summarize: false
+  hotkeys:
+    record: ctrl+r
+    stop: ctrl+s
+    pause: ctrl+p
+logging:
+  level: INFO
+  file_max_mb: 5
+  file_backup_count: 3
+hotkeys:
+  enabled: true
+  record: ctrl+r
+  stop: ctrl+s
+  pause: ctrl+p
+  summarize: ctrl+shift+s
+audio:
+  device: default
+  fallback_devices: []
+  force_device: ''
+ffmpeg:
+  path: ''
+  screen_input_options: -framerate 10 -draw_mouse 1
+  audio_input_options: -f wasapi -i default
+  threads: 0

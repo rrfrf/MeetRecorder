@@ -1,0 +1,41 @@
+# Build artifacts
+build/
+dist/
+*.spec
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Executable
+*.exe
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.venv
+venv/
+
+# Output recordings (optional - keep if you want to track)
+# recordings/
+
+# Test outputs
+test_output/
+*.test.mp4
+*.test.wav
