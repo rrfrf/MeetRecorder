@@ -52,8 +52,8 @@ else:
 # Data files to include
 datas = [
     # Include config template and example
-    (str(project_root / 'utils' / 'config.py'), 'utils'),
-    (str(project_root / 'summarizer' / 'config.example.yaml'), 'summarizer'),
+    (str(project_root / 'meet_recorder' / 'utils' / 'config.py'), 'meet_recorder/utils'),
+    (str(project_root / 'meet_recorder' / 'summarizer' / 'config.example.yaml'), 'meet_recorder/summarizer'),
     # Include config.yaml if exists
     (str(project_root / 'config.yaml'), '.') if (project_root / 'config.yaml').exists() else None,
     # Include assets

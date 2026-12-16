@@ -1,0 +1,35 @@
+# Meet Recorder Summarization Pipeline Configuration
+# Copy this file to config.yaml and adjust settings
+
+# Input/Output
+video_path: "./recordings/meeting_20240115_100000.mp4"
+output_dir: "./summaries/meeting_20240115_100000"
+
+# Transcription (faster-whisper)
+whisper_model: "base"           # tiny, base, small, medium, large-v3
+whisper_device: "auto"          # auto, cpu, cuda
+whisper_compute_type: "int8"    # int8, float16, float32
+whisper_language: "auto"        # auto, en, es, fr, etc.
+chunk_duration: 300             # Process audio in 5-minute chunks
+
+# Frame Extraction
+frame_interval: 30              # Extract frame every N seconds
+scene_threshold: 0.3            # Scene change detection (0-1)
+max_frame_width: 720            # Max frame width (maintains aspect ratio)
+frame_quality: 85               # JPEG quality (1-100)
+
+# LLM Summarization (Ollama)
+ollama_host: "http://localhost:11434"
+ollama_model: "llama3.2"        # llama3.2, phi3, mistral, etc.
+ollama_temperature: 0.3
+ollama_max_tokens: 4096
+
+# Report Generation
+include_screenshots: true
+embed_images_in_html: false     # Base64 embed images in HTML (larger files)
+copy_screenshots: true
+report_template: "default"
+
+# Processing Options
+keep_temp_files: false          # Keep intermediate audio files
+max_transcript_chars: 50000     # Max chars sent to LLM
