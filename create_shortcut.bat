@@ -26,14 +26,8 @@ for %%f in ("%EXE_PATH%") do set EXE_DIR=%%~dpf
 
 echo Creating shortcut...
 
-powershell -Command ^
-    "$WshShell = New-Object -ComObject WScript.Shell; ^
-    $Shortcut = $WshShell.CreateShortcut('%USERPROFILE%\Desktop\Meet Recorder.lnk'); ^
-    $Shortcut.TargetPath = '%EXE_FULL%'; ^
-    $Shortcut.WorkingDirectory = '%EXE_DIR%'; ^
-    $Shortcut.IconLocation = '%EXE_FULL%,0'; ^
-    $Shortcut.Description = 'Google Meet Recorder & Summarizer - Record meetings with AI summaries'; ^
-    $Shortcut.Save()" 2>nul
+REM Use OneDrive Desktop path
+powershell -Command "$WshShell = New-Object -ComObject WScript.Shell; $Shortcut = $WshShell.CreateShortcut('C:\Users\djibu\OneDrive\Desktop\Meet Recorder.lnk'); $Shortcut.TargetPath = '%EXE_FULL%'; $Shortcut.WorkingDirectory = '%EXE_DIR%'; $Shortcut.IconLocation = '%EXE_FULL%,0'; $Shortcut.Description = 'Google Meet Recorder & Summarizer - Record meetings with AI summaries'; $Shortcut.Save()"
 
 if errorlevel 1 (
     echo ERROR: Failed to create shortcut.
