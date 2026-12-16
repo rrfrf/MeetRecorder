@@ -81,15 +81,16 @@ def _setup_loguru(level: int, log_file: Path, console_format: str, file_format: 
     # Remove default handler
     loguru_logger.remove()
 
-    # Console handler with colors
-    loguru_logger.add(
-        sys.stdout,
-        level=level,
-        format=console_format,
-        colorize=True,
-        backtrace=True,
-        diagnose=True,
-    )
+    # Console handler with colors - only if stdout is available (not in windowed PyInstaller)
+    if sys.stdout is not None:
+        loguru_logger.add(
+            sys.stdout,
+            level=level,
+            format=console_format,
+            colorize=True,
+            backtrace=True,
+            diagnose=True,
+        )
 
     # File handler with rotation
     try:
