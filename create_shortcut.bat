@@ -6,10 +6,10 @@ setlocal enabledelayedexpansion
 
 echo Creating desktop shortcut for Meet Recorder...
 
-REM Find the executable
+REM Find the executable (prefer dist\ for PyInstaller build)
 set EXE_PATH=""
-if exist "..\MeetRecorder.exe" set EXE_PATH=..\MeetRecorder.exe
 if exist "dist\MeetRecorder.exe" set EXE_PATH=dist\MeetRecorder.exe
+if exist "..\MeetRecorder.exe" set EXE_PATH=..\MeetRecorder.exe
 
 if "%EXE_PATH%"=="" (
     echo ERROR: MeetRecorder.exe not found!

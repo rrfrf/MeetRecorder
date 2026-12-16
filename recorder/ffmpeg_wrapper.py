@@ -16,13 +16,19 @@ def get_bundled_path(filename: str) -> Optional[str]:
     if getattr(sys, 'frozen', False):
         # Running in PyInstaller bundle
         base_path = Path(sys._MEIPASS)
+        candidate = base_path / filename
+        if candidate.exists():
+            return str(candidate)
+        # Also check in a potential ffmpeg subdirectory
+        candidate2 = base_path / 'ffmpeg' / filename
+        if candidate2.exists():
+            return str(candidate2)
     else:
         # Running in development - check project root
         base_path = Path(__file__).parent.parent.parent
-
-    candidate = base_path / filename
-    if candidate.exists():
-        return str(candidate)
+        candidate = base_path / filename
+        if candidate.exists():
+            return str(candidate)
     return None
 
 
